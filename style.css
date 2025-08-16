@@ -1,0 +1,13 @@
+:root{--accent:#2b6cb0;--bg:#f4f6f9;--card:#fff}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);margin:0;padding:20px}
+.container{max-width:900px;margin:20px auto}
+h2{text-align:center}
+.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.row{display:flex;gap:10px;margin-bottom:10px}
+input,select,button{padding:10px;border-radius:8px;border:1px solid #dfe4ea}
+input[type=file]{padding:6px}
+.btn{background:var(--accent);color:#fff;border:none;cursor:pointer}
+.student-card{display:flex;gap:12px;align-items:center;padding:12px;margin:12px 0;border-radius:8px;background:#fff;border:1px solid #eef2f6}
+.student-card img{width:90px;height:90px;object-fit:cover;border-radius:6px}
+.card-info{flex:1}
+@media (max-width:600px){.row{flex-direction:column}}

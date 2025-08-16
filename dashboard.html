@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      /* Light Mode Colors */
+      --primary-light: #7B66FF;
+      --secondary-light: #5F48F8;
+      --accent-light: #FF6B9D;
+      --bg-light: #F8FAFF;
+      --card-light: rgba(255, 255, 255, 0.95);
+      --text-light: #2B2D42;
+      --border-light: rgba(123, 102, 255, 0.15);
+      
+      /* Dark Mode Colors */
+      --primary-dark: #9171F8;
+      --secondary-dark: #7B4CFF;
+      --accent-dark: #FF7BA9;
+      --bg-dark: #121212;
+      --card-dark: rgba(30, 30, 30, 0.95);
+      --text-dark: #E0E0E0;
+      --border-dark: rgba(145, 113, 248, 0.2);
+      
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --border-radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #E0EAFF, #F6F8FF);
+      min-height: 100vh;
+      margin-top: 7rem;
+      transition: var(--transition);
+      color: var(--text-light);
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1A1A2E, #121212);
+      color: var(--text-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      background: linear-gradient(to right, var(--primary-light), var(--secondary-light));
+      border: none;
+      padding: 10px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(123, 102, 255, 0.3);
+      transition: var(--transition);
+      z-index: 10;
+    }
+
+    body.dark-mode .theme-toggle {
+      background: linear-gradient(to right, var(--primary-dark), var(--secondary-dark));
+      box-shadow: 0 4px 15px rgba(145, 113, 248, 0.3);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(123, 102, 255, 0.4);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--primary-light);
+      font-size: 2.5rem;
+      font-weight: 700;
+      position: relative;
+    }
+
+    body.dark-mode h2 {
+      color: var(--primary-dark);
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary-light), var(--accent-light));
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    body.dark-mode h2::after {
+      background: linear-gradient(to right, var(--primary-dark), var(--accent-dark));
+    }
+
+    /* Search Card */
+    .search-card {
+      background: var(--card-light);
+      border-radius: var(--border-radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid var(--border-light);
+      backdrop-filter: blur(8px);
+      margin-bottom: 30px;
+    }
+
+    body.dark-mode .search-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary-light);
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    body.dark-mode .search-icon {
+      color: var(--primary-dark);
+    }
+
+    #searchId {
+      width: 100%;
+      padding: 16px 20px 16px 48px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--border-radius);
+      font-size: 16px;
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-light);
+    }
+
+    body.dark-mode #searchId {
+      background: rgba(30, 30, 30, 0.8);
+      border: 1px solid var(--border-dark);
+      color: var(--text-dark);
+    }
+
+    #searchId:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(123, 102, 255, 0.2);
+      background: white;
+    }
+
+    body.dark-mode #searchId:focus {
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 0 3px rgba(145, 113, 248, 0.2);
+      background: rgba(40, 40, 40, 0.9);
+    }
+
+    #searchId::placeholder {
+      color: #A0A4C0;
+    }
+
+    body.dark-mode #searchId::placeholder {
+      color: #8A8A8A;
+    }
+
+    #checkBtn {
+      background: linear-gradient(to right, var(--primary-light), var(--secondary-light));
+      color: white;
+      border: none;
+      padding: 0 30px;
+      border-radius: var(--border-radius);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(123, 102, 255, 0.3);
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.dark-mode #checkBtn {
+      background: linear-gradient(to right, var(--primary-dark), var(--secondary-dark));
+      box-shadow: 0 4px 15px rgba(145, 113, 248, 0.3);
+    }
+
+    #checkBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(123, 102, 255, 0.4);
+    }
+
+    #checkBtn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0.2), rgba(255,255,255,0));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    #checkBtn:hover::after {
+      opacity: 1;
+    }
+
+    /* Student Cards */
+    #studentList {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+
+    .student-card {
+      background: var(--card-light);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid var(--border-light);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    body.dark-mode .student-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+    }
+
+    .student-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .student-image-container {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .student-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .student-card:hover .student-image {
+      transform: scale(1.05);
+    }
+
+    .student-info {
+      padding: 25px;
+    }
+
+    .student-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--primary-light);
+    }
+
+    body.dark-mode .student-info h3 {
+      color: var(--primary-dark);
+    }
+
+    .student-details {
+      margin-bottom: 15px;
+    }
+
+    .student-details p {
+      margin-bottom: 8px;
+      color: var(--text-light);
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    body.dark-mode .student-details p {
+      color: var(--text-dark);
+    }
+
+    .detail-icon {
+      margin-right: 10px;
+      color: var(--primary-light);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    body.dark-mode .detail-icon {
+      color: var(--primary-dark);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 5px;
+      text-transform: capitalize;
+    }
+
+    .status-pending {
+      background-color: rgba(255, 193, 7, 0.15);
+      color: #FFC107;
+    }
+
+    .status-approved {
+      background-color: rgba(40, 167, 69, 0.15);
+      color: #28A745;
+    }
+
+    .status-rejected {
+      background-color: rgba(220, 53, 69, 0.15);
+      color: #DC3545;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: var(--border-radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .action-btn:active {
+      transform: translateY(1px);
+    }
+
+    .approve-btn {
+      background: linear-gradient(135deg, #28a745, #218838);
+    }
+
+    .reject-btn {
+      background: linear-gradient(135deg, #dc3545, #c82333);
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #17a2b8, #138496);
+    }
+
+    /* Loading and empty states */
+    .loading-card, .empty-card {
+      background: var(--card-light);
+      border-radius: var(--border-radius);
+      padding: 50px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+      backdrop-filter: blur(8px);
+      grid-column: 1 / -1;
+    }
+
+    body.dark-mode .loading-card,
+    body.dark-mode .empty-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+    }
+
+    .loading-card i {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary-light);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .empty-card i {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary-light);
+    }
+
+    body.dark-mode .loading-card i,
+    body.dark-mode .empty-card i {
+      color: var(--primary-dark);
+    }
+
+    .loading-card p, .empty-card p {
+      color: var(--text-light);
+      font-size: 16px;
+    }
+
+    body.dark-mode .loading-card p,
+    body.dark-mode .empty-card p {
+      color: var(--text-dark);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      h2 {
+        font-size: 2rem;
+      }
+      
+      .search-row {
+        flex-direction: column;
+      }
+      
+      #checkBtn {
+        padding: 16px;
+        width: 100%;
+      }
+      
+      #studentList {
+        grid-template-columns: 1fr;
+      }
+      
+      .theme-toggle {
+        top: -45px;
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-moon"></i>
+      <span>Dark Mode</span>
+    </button>
+    <h2>Student Dashboard</h2>
+
+    <div class="search-card">
+      <div class="search-row">
+        <div class="search-input">
+          <i class="fas fa-search search-icon"></i>
+          <input id="searchId" placeholder="Enter ID number or leave blank to use saved ID" />
+        </div>
+        <button id="checkBtn">
+          <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+          Check by ID
+        </button>
+      </div>
+    </div>
+
+    <div id="studentList">
+      <!-- Student cards will be inserted here dynamically -->
+    </div>
+  </div>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script>
+    // ===== CONFIG =====
+    const supabaseUrl = 'https://cpwywcuqygvyshtfelcp.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNwd3l3Y3VxeWd2eXNodGZlbGNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTI5NDA5MzksImV4cCI6MjA2ODUxNjkzOX0.8Yu26CNBzAHUDa55rwl-JwSpayBdJgzeR4VrDyFuyjg';
+    const client = supabase.createClient(supabaseUrl, supabaseKey);
+    const BUCKET = 'profileimages';
+
+    // helper: convert image URL -> dataURL (for jsPDF)
+    async function imageUrlToDataUrl(url) {
+      try {
+        const resp = await fetch(url);
+        const blob = await resp.blob();
+        return await new Promise((res, rej) => {
+          const reader = new FileReader();
+          reader.onloadend = () => res(reader.result);
+          reader.onerror = rej;
+          reader.readAsDataURL(blob);
+        });
+      } catch (e) {
+        console.warn('imageUrlToDataUrl failed', e);
+        return null;
+      }
+    }
+
+    // Dark/Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggle.innerHTML = isDark 
+        ? '<i class="fas fa-sun"></i><span>Light Mode</span>' 
+        : '<i class="fas fa-moon"></i><span>Dark Mode</span>';
+      
+      // Add animation to toggle button
+      themeToggle.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        themeToggle.style.transform = 'scale(1)';
+      }, 200);
+    });
+
+    // ===== DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Dashboard handling ---
+      const studentList = document.getElementById('studentList');
+      const checkBtn = document.getElementById('checkBtn');
+      const searchId = document.getElementById('searchId');
+      const savedId = localStorage.getItem('student_id');
+
+      if (studentList) {
+        // auto-fill saved ID
+        if (savedId && (!searchId.value || searchId.value.trim() === '')) {
+          searchId.value = savedId;
+          loadById(savedId);
+        }
+
+        checkBtn?.addEventListener('click', () => {
+          const id = (searchId.value || '').trim();
+          if (!id) { 
+            showAlert('Please enter an ID number', 'warning');
+            return; 
+          }
+          loadById(id);
+        });
+      }
+    });
+
+    // ===== function: loadById =====
+    async function loadById(id) {
+      const studentList = document.getElementById('studentList');
+      studentList.innerHTML = `
+        <div class="loading-card">
+          <i class="fas fa-spinner"></i>
+          <p>Loading student data...</p>
+        </div>
+      `;
+
+      const { data, error } = await client
+        .from('studentdata')
+        .select('*')
+        .eq('id_number', id)
+        .order('inserted_at', { ascending: false });
+
+      if (error) {
+        console.error('Fetch error:', error);
+        studentList.innerHTML = `
+          <div class="empty-card">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Error loading data: ${error.message}</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        studentList.innerHTML = `
+          <div class="empty-card">
+            <i class="fas fa-user-slash"></i>
+            <p>No student records found for this ID.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // render cards with Approve/Reject buttons
+      studentList.innerHTML = data.map((s, idx) => `
+        <div class="student-card" data-idx="${idx}">
+          <div class="student-image-container">
+            <img src="${s.image_url}" alt="${s.name}" class="student-image" />
+          </div>
+          <div class="student-info">
+            <h3>${s.name}</h3>
+            <div class="student-details">
+              <p><i class="fas fa-id-card detail-icon"></i> <strong>ID:</strong> ${s.id_number}</p>
+              <p><i class="fas fa-book detail-icon"></i> <strong>Course:</strong> ${s.course}</p>
+              <p><i class="fas fa-graduation-cap detail-icon"></i> <strong>Qualification:</strong> ${s.qualification}</p>
+              <p><i class="fas fa-info-circle detail-icon"></i> <strong>Status:</strong> <span class="status status-${s.status}">${s.status}</span></p>
+            </div>
+            <div class="actions">
+              <button class="action-btn approve-btn" data-idx="${idx}">
+                <i class="fas fa-check"></i> Approve
+              </button>
+              <button class="action-btn reject-btn" data-idx="${idx}">
+                <i class="fas fa-times"></i> Reject
+              </button>
+              <button class="action-btn download-btn" data-idx="${idx}">
+                <i class="fas fa-download"></i> PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // attach Approve/Reject handlers
+      document.querySelectorAll('.approve-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          await updateStatus(data[idx].id_number, 'approved', idx);
+        });
+      });
+
+      document.querySelectorAll('.reject-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          await updateStatus(data[idx].id_number, 'rejected', idx);
+        });
+      });
+
+      // attach download handlers
+      document.querySelectorAll('.download-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          const student = data[idx];
+          generatePDF(student);
+        });
+      });
+    }
+
+    // ===== helper: update status =====
+    async function updateStatus(id_number, newStatus, idx) {
+      const { error } = await client
+        .from('studentdata')
+        .update({ status: newStatus })
+        .eq('id_number', id_number);
+
+      if (error) {
+        console.error('Status update error:', error);
+        showAlert('Error updating status: ' + (error.message || JSON.stringify(error)), 'error');
+        return;
+      }
+
+      // Update on page without reload
+      const statusElement = document.querySelector(`.student-card[data-idx="${idx}"] .status`);
+      statusElement.textContent = newStatus;
+      statusElement.className = `status status-${newStatus}`;
+      
+      showAlert(`Status changed to "${newStatus}" successfully`, 'success');
+    }
+
+    // ===== helper: generate PDF =====
+    async function generatePDF(student) {
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        // Add title
+        doc.setFontSize(18);
+        doc.setTextColor(123, 102, 255);
+        doc.text('Student Details', 20, 30);
+
+        // Add student details
+        doc.setFontSize(12);
+        doc.setTextColor(0, 0, 0);
+        doc.text(`Name: ${student.name || ''}`, 20, 50);
+        doc.text(`ID: ${student.id_number || ''}`, 20, 65);
+        doc.text(`Course: ${student.course || ''}`, 20, 80);
+        doc.text(`Qualification: ${student.qualification || ''}`, 20, 95);
+        doc.text(`Status: ${student.status || ''}`, 20, 110);
+        doc.text(`Registered: ${student.inserted_at ? new Date(student.inserted_at).toLocaleString() : ''}`, 20, 125);
+
+        // Add student image if available
+        if (student.image_url) {
+          try {
+            const dataUrl = await imageUrlToDataUrl(student.image_url);
+            if (dataUrl) {
+              doc.addImage(dataUrl, 'JPEG', 140, 40, 60, 60);
+            }
+          } catch (e) {
+            console.warn('Failed to add image to PDF', e);
+          }
+        }
+
+        // Add border
+        doc.setDrawColor(123, 102, 255);
+        doc.setLineWidth(0.5);
+        doc.rect(10, 10, 190, 277);
+
+        doc.save(`${(student.name || 'student')}_${(student.course || '')}.pdf`);
+      } catch (e) {
+        console.error('PDF generation error', e);
+        showAlert('Failed to generate PDF', 'error');
+      }
+    }
+
+    // ===== helper: show alert =====
+    function showAlert(message, type) {
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      alert.textContent = message;
+      alert.style.position = 'fixed';
+      alert.style.bottom = '20px';
+      alert.style.right = '20px';
+      alert.style.padding = '15px 25px';
+      alert.style.borderRadius = 'var(--border-radius)';
+      alert.style.color = 'white';
+      alert.style.fontWeight = '600';
+      alert.style.boxShadow = 'var(--shadow)';
+      alert.style.zIndex = '1000';
+      alert.style.animation = 'slideIn 0.3s ease-out';
+      
+      if (type === 'success') {
+        alert.style.background = 'linear-gradient(135deg, #28a745, #218838)';
+      } else if (type === 'error') {
+        alert.style.background = 'linear-gradient(135deg, #dc3545, #c82333)';
+      } else {
+        alert.style.background = 'linear-gradient(135deg, #ffc107, #fd7e14)';
+      }
+
+      document.body.appendChild(alert);
+      
+      setTimeout(() => {
+        alert.style.animation = 'fadeOut 0.3s ease-out';
+        setTimeout(() => {
+          document.body.removeChild(alert);
+        }, 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
